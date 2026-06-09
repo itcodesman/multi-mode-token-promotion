@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>企业服务 & 关于我们 | ModelHub</title>
+    <meta name="description" content="ModelHub 企业服务：99.95% SLA、私有化与混合部署、ISO/GDPR/PIPL 合规资质、大客户专属通道与审计能力。了解公司实力、服务数据与联系方式。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body data-page="enterprise" data-main="enterprise-content" class="bg-ink-950 text-slate-200">
+    <div id="site-nav"></div>
+
+    <section id="enterprise-content" class="bg-radial-brand border-b border-white/5" tabindex="-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 text-center">
+        <p class="text-sm text-cyan-400 font-medium mb-2">Enterprise · 企业服务</p>
+        <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">为企业级 AI 落地而生</h1>
+        <p class="mt-4 text-slate-400 max-w-2xl mx-auto">合规、可追溯、高可用。从初创团队到金融机构，提供专属 SLA、私有化部署与全链路审计能力。</p>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#contact" data-track="ent-cta-contact" class="btn-primary px-7 py-3 rounded-xl font-medium">联系企业销售</a>
+          <a href="#compliance" data-track="ent-cta-compliance" class="btn-ghost px-7 py-3 rounded-xl font-medium">查看合规资质</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务能力量化 -->
+    <section id="sla" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold text-white text-center mb-10 reveal">服务能力量化</h2>
+      <div id="enterpriseStats" class="grid grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      <p class="text-center text-xs text-slate-500 mt-6">SLA 与业务数据以实际签约条款为准 · <a id="entStatusLink" href="#" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline" data-track="ent-statuspage">查看历史状态页</a></p>
+    </section>
+
+    <!-- 企业能力 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="card p-6 reveal">
+          <h3 class="text-base font-semibold text-white mb-2">专属 SLA 与支持</h3>
+          <p class="text-sm text-slate-400">99.95% 可用性承诺，7x24 专属技术支持，故障自动切换与补偿机制。</p>
+        </div>
+        <div class="card p-6 reveal">
+          <h3 class="text-base font-semibold text-white mb-2">私有化 / 混合部署</h3>
+          <p class="text-sm text-slate-400">支持专属集群与混合云，数据不出域，满足最严苛的数据安全要求。</p>
+        </div>
+        <div class="card p-6 reveal">
+          <h3 class="text-base font-semibold text-white mb-2">全链路审计</h3>
+          <p class="text-sm text-slate-400">子账号 RBAC、IP 白名单、审计日志与财务对账，调用全程可追溯。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 合规与资质 -->
+    <section id="compliance" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 scroll-mt-20">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-2xl font-bold text-white">合规与资质</h2>
+        <p class="mt-2 text-slate-400">满足金融、政企客户的合规要求（资质展示为脱敏示例）。</p>
+      </div>
+      <div id="complianceGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+
+      <!-- 大厂授权书（脱敏版） -->
+      <div class="mt-10">
+        <h3 class="text-lg font-semibold text-white text-center mb-4">大厂授权书（脱敏版）</h3>
+        <p class="text-center text-xs text-slate-500 mb-6">以下为授权范围摘要，完整授权书可在签约后向合规团队索取。</p>
+        <div id="authDocsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 客户 Logo 墙 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <h2 class="text-2xl font-bold text-white text-center mb-8 reveal">合作客户</h2>
+      <div id="clientLogoWall" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+    <!-- 客户证言 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class="text-2xl font-bold text-white text-center mb-10 reveal">客户的声音</h2>
+      <div id="testimonialGrid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 scroll-mt-20">
+      <div class="card p-8 sm:p-12 reveal">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="text-sm text-cyan-400 font-medium mb-2">About Us</p>
+            <h2 class="text-2xl font-bold text-white mb-4">关于 ModelHub</h2>
+            <p class="text-slate-400 leading-relaxed">我们致力于把全球主流大模型统一接入为一套企业级 AI 基础设施。通过跨境智能路由、版本透明化与金融级合规，帮助开发者与企业以更低成本、更高确定性地用好 AI。</p>
+            <p class="text-slate-400 leading-relaxed mt-4">我们相信透明胜于营销 —— 所有 SLA、合规与价格承诺，都以可验证的实际能力为支撑。</p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-white/5 border border-white/10"><p class="text-2xl font-bold text-white">8+</p><p class="text-sm text-slate-400 mt-1">主流模型厂商</p></div>
+            <div class="p-5 rounded-xl bg-white/5 border border-white/10"><p class="text-2xl font-bold text-white">4</p><p class="text-sm text-slate-400 mt-1">全球部署区域</p></div>
+            <div class="p-5 rounded-xl bg-white/5 border border-white/10"><p class="text-2xl font-bold text-white">99.95%</p><p class="text-sm text-slate-400 mt-1">可用性承诺</p></div>
+            <div class="p-5 rounded-xl bg-white/5 border border-white/10"><p class="text-2xl font-bold text-white">7x24</p><p class="text-sm text-slate-400 mt-1">企业支持</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系销售 -->
+    <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 scroll-mt-20">
+      <div class="card p-8 reveal">
+        <h2 class="text-2xl font-bold text-white text-center">联系企业销售</h2>
+        <p class="text-center text-slate-400 mt-2 mb-4">填写信息，我们的解决方案顾问将在 1 个工作日内联系你。</p>
+        <p class="text-center text-sm text-slate-500 mb-8">也可直接邮件联系：<a id="salesEmailLink" href="#" class="text-cyan-400 hover:underline" data-track="ent-email-sales">sales@modelhub.com</a> · 企业支持 7×24</p>
+        <form id="contactForm" class="grid sm:grid-cols-2 gap-4" novalidate>
+          <div>
+            <label for="cf-name" class="block text-sm text-slate-300 mb-1.5">姓名 *</label>
+            <input id="cf-name" required class="w-full bg-ink-900 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60" />
+          </div>
+          <div>
+            <label for="cf-company" class="block text-sm text-slate-300 mb-1.5">公司 *</label>
+            <input id="cf-company" required class="w-full bg-ink-900 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60" />
+          </div>
+          <div>
+            <label for="cf-email" class="block text-sm text-slate-300 mb-1.5">企业邮箱 *</label>
+            <input id="cf-email" type="email" required class="w-full bg-ink-900 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60" />
+          </div>
+          <div>
+            <label for="cf-scene" class="block text-sm text-slate-300 mb-1.5">应用场景</label>
+            <select id="cf-scene" class="w-full bg-ink-900 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60">
+              <option>开发者 / Agent</option><option>内容生产</option><option>AI 视频</option><option>企业办公</option><option>金融机构</option><option>私有化部署</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="cf-msg" class="block text-sm text-slate-300 mb-1.5">需求描述</label>
+            <textarea id="cf-msg" rows="3" class="w-full bg-ink-900 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400/60"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" data-track="ent-form-submit" class="btn-primary w-full py-3 rounded-lg font-medium">提交咨询</button>
+            <p id="formMsg" class="hidden mt-3 text-center text-sm text-emerald-400" role="status" aria-live="polite">提交成功！我们将尽快与你联系（演示，未发送真实数据）。</p>
+            <p id="formErr" class="hidden mt-3 text-center text-sm text-rose-400" role="alert" aria-live="assertive">请填写所有必填项并使用有效邮箱。</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../assets/js/seo.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/enterprise.js"></script>
+  </body>
+</html>

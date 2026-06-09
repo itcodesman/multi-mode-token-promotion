@@ -1,0 +1,331 @@
+/* ============================================================
+   Model Hub 设计系统 —— 自定义样式（在 Tailwind 基础上扩展）
+   风格：科技感 / 克制 / 数据驱动，深色优先
+   ============================================================ */
+
+:root {
+  /* 色板 token */
+  --brand-50: #ecfeff;
+  --brand-400: #22d3ee;
+  --brand-500: #06b6d4;
+  --brand-600: #0891b2;
+  --accent-500: #6366f1;
+  --ink-950: #060a14;
+  --ink-900: #0b1120;
+  --ink-850: #0f172a;
+  --ink-800: #1e293b;
+  --ink-700: #334155;
+  /* 间距 / 圆角 token */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --space-section: 5rem;
+  /* 阴影 token */
+  --shadow-card: 0 12px 40px -12px rgba(6, 182, 212, 0.25);
+  --shadow-btn: 0 8px 24px -8px rgba(6, 182, 212, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background-color: var(--ink-950);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+/* 渐变背景网格 */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-radial-brand {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(6, 182, 212, 0.18) 0%, transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+}
+
+/* 品牌渐变文字 */
+.text-gradient {
+  background: linear-gradient(120deg, #67e8f9 0%, #22d3ee 40%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 玻璃卡片 */
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -12px rgba(6, 182, 212, 0.25);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(120deg, #06b6d4, #6366f1);
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgba(6, 182, 212, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 32px -8px rgba(6, 182, 212, 0.7);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+/* 徽章 */
+.badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+.badge-hot {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+.badge-new {
+  background: rgba(34, 211, 238, 0.15);
+  color: #22d3ee;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+.badge-enterprise {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* 滚动出现动画 */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 渠道对比高亮 */
+.channel-selected {
+  background: rgba(6, 182, 212, 0.08) !important;
+  outline: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+/* 代码块 */
+.code-block {
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 0.75rem;
+  position: relative;
+}
+.code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+/* 简易语法高亮 token */
+.tok-key { color: #c792ea; }
+.tok-str { color: #c3e88d; }
+.tok-fn { color: #82aaff; }
+.tok-com { color: #5c6b80; font-style: italic; }
+.tok-num { color: #f78c6c; }
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-950); }
+::-webkit-scrollbar-thumb { background: var(--ink-700); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-600); }
+
+/* 系统状态点 */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2); }
+  50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.08); }
+}
+
+/* 跳过导航（WCAG 2.1 AA） */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--brand-500);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* 全局焦点环（WCAG 2.1 AA） */
+:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 导航三段式分组 */
+.nav-group-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0 0.25rem;
+  white-space: nowrap;
+}
+.nav-divider {
+  width: 1px;
+  height: 1.25rem;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 0 0.25rem;
+}
+
+/* 版本时间轴组件 */
+.timeline {
+  position: relative;
+  border-left: 2px solid rgba(148, 163, 184, 0.15);
+  margin-left: 0.5rem;
+  padding-left: 0.25rem;
+}
+.timeline li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.35rem;
+  top: 0.35rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  background: var(--brand-400);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.15);
+}
+.timeline li.is-active .timeline-dot {
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.35);
+  background: #67e8f9;
+}
+
+/* 渠道对比表 */
+.compare-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+.compare-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.compare-table tr.is-recommended {
+  background: rgba(6, 182, 212, 0.05);
+}
+.compare-table tr.is-recommended td:first-child + td {
+  font-weight: 600;
+}
+
+/* 推荐区横向滚动 */
+.recommended-strip {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.recommended-strip > * {
+  scroll-snap-align: start;
+}
+
+/* 屏幕阅读器专用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 模型卡片高亮（从竞技场跳转） */
+.card-highlight {
+  border-color: rgba(34, 211, 238, 0.6) !important;
+  box-shadow: var(--shadow-card);
+}
+
+/* 移动端筛选折叠面板 */
+.filter-panel-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.filter-panel-mobile.is-open {
+  max-height: 2000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API 文档 | ModelHub 开发者接入指南</title>
+    <meta name="description" content="ModelHub API 文档：快速开始、认证方式、请求/响应示例、错误码字典、速率限制与计费规则，兼容 OpenAI / Anthropic 格式，支持一键复制与在 Postman 中打开。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../assets/css/docs-theme.css" />
+  </head>
+  <body data-page="docs" data-main="doc-content" class="page-docs bg-ink-950 text-slate-200">
+    <div id="site-nav"></div>
+
+    <div class="docs-layout max-w-8xl mx-auto px-4 sm:px-6 py-6 lg:py-8">
+      <button id="docSidebarToggle" class="lg:hidden w-full btn-ghost rounded-xl px-4 py-3 text-sm flex items-center justify-between mb-4" aria-expanded="false" aria-controls="docSidebar">
+        <span>文档目录</span><span class="text-emerald-400 text-xs">Developer Docs</span>
+      </button>
+      <div class="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8">
+      <!-- 左侧导航 -->
+      <aside id="docSidebar" class="docs-sidebar lg:sticky lg:top-20 self-start lg:h-[calc(100vh-6rem)] lg:overflow-y-auto p-4 hidden lg:block filter-panel-mobile lg:max-h-none lg:overflow-visible">
+        <div class="relative mb-4">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" id="docSearchIcon"></span>
+          <input id="docSearch" type="search" placeholder="搜索文档…" class="w-full bg-ink-900 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400/60" aria-label="搜索文档" />
+        </div>
+        <nav id="docNav" class="space-y-0.5 text-sm" aria-label="文档目录"></nav>
+        <p id="searchEmpty" class="hidden text-xs text-slate-500 px-2 py-3" role="status" aria-live="polite">无匹配章节</p>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <main id="doc-content" class="docs-main min-w-0" tabindex="-1">
+        <!-- 顶部工具条 -->
+        <div class="docs-hero-bar flex items-center justify-between flex-wrap gap-3 mb-8 p-4 lg:p-5">
+          <div>
+            <span class="docs-badge">Developer API</span>
+            <h1 class="text-2xl font-bold text-white mt-2">API 文档</h1>
+            <p class="text-sm text-slate-400 mt-1">兼容 OpenAI / Anthropic 格式 · 多语言 SDK</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center rounded-lg border border-white/10 overflow-hidden text-xs" role="group" aria-label="语言切换">
+              <button type="button" id="langZh" data-track="docs-lang-zh" aria-pressed="true" class="px-3 py-1.5 bg-cyan-400/10 text-cyan-200">中文</button>
+              <button type="button" id="langEn" data-track="docs-lang-en" aria-pressed="false" class="px-3 py-1.5 text-slate-300">EN</button>
+            </div>
+            <a href="#" id="postmanBtn" data-track="docs-postman" class="btn-ghost text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span id="postmanIcon"></span> 在 Postman 中打开
+            </a>
+          </div>
+        </div>
+
+        <div id="docContent" class="space-y-14"></div>
+      </main>
+      </div>
+    </div>
+
+    <!-- 悬浮转化 CTA -->
+    <div class="docs-float-cta fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+      <a href="enterprise.html#contact" data-track="docs-float-support" class="btn-ghost text-sm px-4 py-2.5 rounded-full shadow-lg">联系技术支持</a>
+      <a href="#quickstart" data-track="docs-float-register" class="btn-primary text-sm px-5 py-2.5 rounded-full shadow-lg font-medium">免费注册获取 Key</a>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../assets/js/seo.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/docs.js"></script>
+  </body>
+</html>

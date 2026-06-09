@@ -1,0 +1,8 @@
+{
+  "name": "modelhub-promotion-site",
+  "private": true,
+  "description": "ModelHub 宣传官网静态原型 — 本地预览",
+  "scripts": {
+    "preview": "python -m http.server 8765"
+  }
+}

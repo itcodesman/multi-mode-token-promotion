@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="pageTitle">模型详情 | ModelHub</title>
+    <meta id="metaDesc" name="description" content="模型详情页：版本时间轴、能力雷达图、渠道价格对比、API 兼容性矩阵与企业级能力清单，帮助技术选型透明决策。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body data-page="detail" data-main="detail-content" class="bg-ink-950 text-slate-200">
+    <div id="site-nav"></div>
+
+    <!-- 概览 -->
+    <section id="detail-content" class="bg-radial-brand border-b border-white/5" tabindex="-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <nav class="text-xs text-slate-500 mb-4" aria-label="面包屑">
+          <a href="model-hub.html" class="hover:text-cyan-300">模型市场</a> / <span id="crumb" class="text-slate-300">模型详情</span>
+        </nav>
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <h1 id="modelName" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">—</h1>
+              <span id="modelTags" class="flex gap-1.5"></span>
+            </div>
+            <p id="modelProvider" class="text-sm text-slate-400 mt-1"></p>
+            <p id="modelBlurb" class="mt-3 text-slate-400 max-w-2xl"></p>
+          </div>
+          <div class="flex gap-3">
+            <a href="#channels" data-track="detail-cta-buy" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-medium">查看渠道与购买</a>
+            <a href="docs.html" data-track="detail-cta-docs" class="btn-ghost px-5 py-2.5 rounded-xl text-sm font-medium">API 文档</a>
+          </div>
+        </div>
+        <!-- 版本选择器 -->
+        <div class="mt-6">
+          <p class="text-xs text-slate-500 mb-2">可用版本</p>
+          <div id="versionSelector" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+      <!-- 版本时间轴 + 雷达图 -->
+      <section class="grid lg:grid-cols-2 gap-6">
+        <div class="card p-6 reveal">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-cyan-400" id="iconTimeline"></span>
+            <h2 class="text-lg font-semibold text-white">版本时间轴</h2>
+          </div>
+          <p class="text-xs text-slate-500 mb-5">解决“你卖的是哪个版本”的信任问题 —— 发布时间 / 能力变化 / 本平台上线时间透明可溯。</p>
+          <ol id="timeline" class="timeline space-y-6" role="list"></ol>
+        </div>
+        <div class="card p-6 reveal">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-cyan-400" id="iconChart"></span>
+            <h2 class="text-lg font-semibold text-white">能力评分</h2>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">维度：代码 / 推理 / 中文 / Agent / 速度 / 成本 · <span id="benchmarkSource" class="text-slate-400">数据来源：内部 Benchmark</span></p>
+          <div class="h-72"><canvas id="radarChart" aria-label="能力雷达图"></canvas></div>
+          <div id="radarTable" class="mt-4 overflow-x-auto" aria-label="能力评分数值表"></div>
+        </div>
+      </section>
+
+      <!-- 渠道对比中心 -->
+      <section id="channels" class="scroll-mt-20">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <h2 class="text-xl font-bold text-white">渠道对比中心</h2>
+          <p class="text-xs text-slate-500">勾选 2-3 个渠道横向高亮对比 · <span class="text-cyan-400">智能路由为推荐方案</span></p>
+        </div>
+        <p id="channelHint" class="text-xs text-amber-400/90 mb-2 hidden">已选满 3 个渠道，请取消一项后再对比。</p>
+        <div id="channelCompareBar" class="hidden card p-4 mb-3 reveal" aria-live="polite">
+          <p class="text-xs font-medium text-slate-400 mb-3">已选渠道横向对比</p>
+          <div id="channelCompareContent" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+        <div class="card overflow-x-auto reveal">
+          <table class="compare-table w-full text-sm min-w-[760px]">
+            <thead>
+              <tr class="text-left text-slate-400 border-b border-white/10">
+                <th class="px-4 py-3 font-medium">对比</th>
+                <th class="px-4 py-3 font-medium">渠道来源</th>
+                <th class="px-4 py-3 font-medium">输入/输出价格 (¥/M)</th>
+                <th class="px-4 py-3 font-medium">RPM / TPM</th>
+                <th class="px-4 py-3 font-medium">最大上下文</th>
+                <th class="px-4 py-3 font-medium">稳定性</th>
+                <th class="px-4 py-3 font-medium">SLA</th>
+                <th class="px-4 py-3 font-medium">适用场景</th>
+              </tr>
+            </thead>
+            <tbody id="channelBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- API 兼容性矩阵 -->
+      <section>
+        <h2 class="text-xl font-bold text-white mb-2">API 兼容性矩阵</h2>
+        <p class="text-xs text-slate-500 mb-4">降低接入摩擦 —— 兼容主流格式与多语言 SDK，代码可一键复制。</p>
+        <div class="grid lg:grid-cols-[260px_1fr] gap-6">
+          <div class="card p-5 reveal">
+            <h3 class="text-sm font-semibold text-white mb-3">格式支持</h3>
+            <div id="formatList" class="space-y-2 mb-5"></div>
+            <h3 class="text-sm font-semibold text-white mb-3">SDK 支持</h3>
+            <div id="sdkTabs" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="code-block reveal">
+            <button id="copyCode" data-track="copy-sdk" class="copy-btn btn-ghost rounded-lg p-2" aria-label="复制代码"></button>
+            <pre><code id="sdkCode"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 企业级能力清单 -->
+      <section>
+        <h2 class="text-xl font-bold text-white mb-4">企业级能力清单</h2>
+        <div id="enterpriseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Token 套餐 -->
+      <section>
+        <h2 class="text-xl font-bold text-white mb-2">Token 套餐与询价</h2>
+        <p class="text-xs text-slate-500 mb-4">企业版 / 金融版提供定制方案，价格按需求评估。</p>
+        <div id="pricingGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../assets/js/seo.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/detail.js"></script>
+  </body>
+</html>

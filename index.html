@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModelHub | 企业级 AI 模型统一接入与智能路由平台</title>
+    <meta name="description" content="ModelHub 是企业级 AI 模型聚合服务平台：全球主流大模型统一接入、金融级合规、99.95% SLA、跨境智能路由与成本优化。进入模型市场，查看 API 文档。" />
+    <meta property="og:title" content="ModelHub | 企业级 AI 模型聚合平台" />
+    <meta property="og:description" content="全球主流大模型 · 金融级合规 · 99.95% SLA · 智能成本优化" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="home" data-main="main-content" class="bg-ink-950 text-slate-200">
+    <div id="site-nav"></div>
+
+    <!-- Hero -->
+    <section id="main-content" class="relative overflow-hidden bg-grid" tabindex="-1">
+      <div class="absolute inset-0 bg-radial-brand"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-slate-300 mb-6">
+          <span class="status-dot"></span> 全系统正常运行 · 99.95% SLA 承诺
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+          企业级 AI 模型<br class="hidden sm:block" /><span class="text-gradient">统一接入与智能路由</span>平台
+        </h1>
+        <p class="mt-6 text-lg text-slate-400 max-w-2xl mx-auto">全球主流大模型 · 金融级合规 · 99.95% SLA · 智能成本优化</p>
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="pages/model-hub.html" data-track="hero-cta-hub" class="btn-primary px-7 py-3.5 rounded-xl text-base font-medium w-full sm:w-auto">进入模型市场</a>
+          <a href="pages/docs.html" data-track="hero-cta-docs" class="btn-ghost px-7 py-3.5 rounded-xl text-base font-medium w-full sm:w-auto">查看 API 文档</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心数据看板 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-10 relative z-10">
+      <div id="statsBoard" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 差异化优势 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <h2 class="text-3xl font-bold text-white tracking-tight">为什么选择 ModelHub</h2>
+        <p class="mt-3 text-slate-400">不是又一个 Token 售卖站，而是面向企业的 AI 基础设施平台。</p>
+      </div>
+      <div id="advGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- 热门场景（Readme 2.1 首页 · 热门场景） -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <h2 class="text-3xl font-bold text-white tracking-tight">热门场景</h2>
+        <p class="mt-3 text-slate-400">按行业与场景快速找到模型组合与落地方案。</p>
+      </div>
+      <div id="hotScenarios" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 热门模型 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="flex items-end justify-between mb-8 reveal">
+        <div>
+          <h2 class="text-3xl font-bold text-white tracking-tight">热门模型</h2>
+          <p class="mt-2 text-slate-400">进入模型市场探索全部模型、渠道与价格对比。</p>
+        </div>
+        <a href="pages/model-hub.html" data-track="home-allmodels" class="hidden sm:inline-flex items-center gap-1 text-sm text-cyan-300 hover:text-cyan-200">查看全部 <span id="arrowAll"></span></a>
+      </div>
+      <div id="hotModels" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-10 text-center bg-radial-brand reveal">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">几分钟接入，立即开始调用</h2>
+        <p class="mt-3 text-slate-400 max-w-xl mx-auto">兼容 OpenAI / Anthropic 格式，多语言 SDK，注册即获 API Key。企业与金融客户可定制专属 SLA 与合规方案。</p>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="pages/docs.html#quickstart" data-track="cta-band-register" class="btn-primary px-7 py-3 rounded-xl font-medium w-full sm:w-auto">免费注册获取 Key</a>
+          <a href="pages/enterprise.html" data-track="cta-band-sales" class="btn-ghost px-7 py-3 rounded-xl font-medium w-full sm:w-auto">联系企业销售</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="data/mock-data.js"></script>
+    <script src="assets/js/seo.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/home.js"></script>
+  </body>
+</html>

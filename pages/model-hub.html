@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>模型市场 Model Hub | ModelHub 企业级 AI 模型聚合平台</title>
+    <meta name="description" content="模型市场是选型决策中心：按能力、厂商、部署区域、价格策略多维筛选 DeepSeek、Claude、GPT、Gemini、Qwen 等主流大模型，查看起步价、平均延迟与 SLA 等级。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body data-page="hub" data-main="hub-content" class="bg-ink-950 text-slate-200">
+    <div id="site-nav"></div>
+
+    <!-- 页头 -->
+    <section class="bg-radial-brand border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <p class="text-sm text-cyan-400 font-medium mb-2">Model Hub · 选型决策中心</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">模型市场</h1>
+        <p class="mt-3 text-slate-400 max-w-2xl">从“目录”升级为“选型决策中心”。按能力、厂商、部署区域与价格策略快速定位最适合你业务的模型，价格 / 延迟 / SLA 一目了然。</p>
+        <div class="mt-6 max-w-md relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" id="searchIcon"></span>
+          <input id="modelSearch" type="search" placeholder="搜索模型、厂商或能力…" class="w-full bg-ink-900 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60" aria-label="搜索模型" />
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-[260px_1fr] gap-8">
+      <!-- 筛选侧栏 -->
+      <aside class="lg:sticky lg:top-20 self-start">
+        <button id="filterToggle" class="lg:hidden w-full btn-ghost rounded-xl px-4 py-3 text-sm flex items-center justify-between mb-4" aria-expanded="false">
+          <span>筛选条件</span><span id="filterCount" class="text-cyan-400"></span>
+        </button>
+        <div id="filterPanel" class="space-y-6 hidden lg:block filter-panel-mobile lg:max-h-none lg:overflow-visible"></div>
+      </aside>
+
+      <!-- 列表区 -->
+      <main id="hub-content" tabindex="-1">
+        <!-- 推荐区（Readme 3.2 A） -->
+        <section class="mb-8 reveal">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-semibold text-white">平台推荐</h2>
+            <p class="text-xs text-slate-500">DeepSeek · Claude · Qwen · GPT · Gemini · Grok · Llama · Mistral</p>
+          </div>
+          <div id="recommendedStrip" class="recommended-strip flex gap-3 overflow-x-auto pb-2"></div>
+        </section>
+
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm text-slate-400"><span id="resultCount" class="text-white font-semibold">—</span> 个模型</p>
+          <button id="clearFilters" class="text-xs text-slate-400 hover:text-cyan-300">清除筛选</button>
+        </div>
+        <div id="modelGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        <p id="emptyState" class="hidden text-center text-slate-500 py-20">没有匹配的模型，试试调整筛选条件。</p>
+      </main>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/filters.js"></script>
+  </body>
+</html>

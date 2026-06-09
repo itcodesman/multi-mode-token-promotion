@@ -1,0 +1,88 @@
+/* API 文档独立视觉主题（Readme 2.1 · 需独立样式） */
+
+.page-docs {
+  --doc-sidebar: #0a101c;
+  --doc-content: #060a14;
+  --doc-accent: #34d399;
+  --doc-border: rgba(52, 211, 153, 0.12);
+}
+
+.page-docs {
+  background: var(--doc-content);
+}
+
+.page-docs .docs-layout {
+  background: linear-gradient(90deg, var(--doc-sidebar) 0%, var(--doc-sidebar) 260px, var(--doc-content) 260px);
+}
+
+@media (max-width: 1023px) {
+  .page-docs .docs-layout {
+    background: var(--doc-content);
+  }
+}
+
+.page-docs .docs-sidebar {
+  background: var(--doc-sidebar);
+  border-right: 1px solid var(--doc-border);
+  border-radius: 0 1rem 1rem 0;
+}
+
+.page-docs .docs-main {
+  background: transparent;
+}
+
+.page-docs .docs-hero-bar {
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid var(--doc-border);
+  border-radius: 0.75rem;
+}
+
+.page-docs .docs-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--doc-accent);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.page-docs .doc-link {
+  display: block;
+  padding: 0.45rem 0.75rem 0.45rem 0.85rem;
+  border-left: 2px solid transparent;
+  color: #94a3b8;
+  border-radius: 0 0.5rem 0.5rem 0;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.page-docs .doc-link:hover,
+.page-docs .doc-link:focus-visible {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.page-docs .doc-link.active {
+  color: var(--doc-accent);
+  border-left-color: var(--doc-accent);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.page-docs .code-block {
+  border-color: var(--doc-border);
+  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.06);
+}
+
+.page-docs .tok-key { color: #c792ea; }
+.page-docs .tok-str { color: #a5e3b2; }
+
+.page-docs #docContent h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.page-docs .docs-float-cta {
+  backdrop-filter: blur(10px);
+}
